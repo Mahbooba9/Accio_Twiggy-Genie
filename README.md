@@ -253,6 +253,26 @@ From our initial Intent #01 smoke trace (`7` tools, calling `preview_order` 3×,
 
 ---
 
+## Live Deployment
+
+- **Frontend (Vercel):** https://accio-twiggy-genie1.vercel.app
+- **Backend API (Render):** https://twiggy-genie-api-f352.onrender.com
+- **Remote MCP Endpoint:** https://twiggy-genie-api-f352.onrender.com/mcp
+- **Health Check:** https://twiggy-genie-api-f352.onrender.com/api/health
+- **Test Token:** `POST https://twiggy-genie-api-f352.onrender.com/api/eval/token`
+
+*(Note: Free Render instances spin down after ~15 min idle; first request may take ~30s to wake up.)*
+
+## Feature Status
+
+- **Mandatory (M1–M6):** All implemented & verified (`19` pytest tests passing, `12/12` live production checks passing, `23/25` live Gemini eval passing with `0` diet/allergen/injection violations).
+- **Good to have:** Streaming SSE chat with visible tool-call trace pills (done); live order SSE endpoint `/api/orders/{id}/events` (done; UI polls every 8s); preference memory from past orders (planned).
+- **Bonus:** Browser voice ordering (`en-IN` Web Speech API) included in Genie chat bar.
+
+## AI Usage Log
+
+Built with Antigravity (Gemini) for architecture scaffolding, backend/frontend code generation, MCP SDK v2 migration debugging (`MCPServer`, snake_case fields, `ToolError`), pytest test authoring, and eval trace analysis. All dataset schemas, guardrails, live MCP client checks, and 25-intent evaluation numbers were run and verified directly against the code and live deployment.
+
 ## Security Notes
 - Never commit `.env`, API keys, JWT secrets, or SQLite `.db` files (all excluded via `.gitignore`).
 - All restaurant descriptions are sanitized before leaving the backend; raw dataset files remain preserved.
